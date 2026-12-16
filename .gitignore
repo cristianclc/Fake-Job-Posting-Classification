@@ -49,3 +49,5 @@ desktop.ini
 .idea/
 _site/
 .quarto/
+/.quarto/
+**/*.quarto_ipynb

@@ -49,6 +49,3 @@ El reto principal es el **desbalance de clases**: solo el 4,8% de los avisos son
 - El modelo solo funciona con avisos en inglés.
 - El test contiene unos 120 avisos fraudulentos, por lo que diferencias pequeñas entre modelos no son concluyentes.
 
-## Código
-
-El código completo y las instrucciones para reproducir el proyecto están en el [repositorio de GitHub](https://github.com/cristianclc/Fake-Job-Posting-Classification).

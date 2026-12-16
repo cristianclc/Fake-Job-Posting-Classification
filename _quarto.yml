@@ -10,10 +10,10 @@ website:
     left:
       - href: index.md
         text: Inicio
-      - notebooks/01_eda.ipynb
-      - notebooks/02_baseline.ipynb
-      - notebooks/03_distilbert.ipynb
-      - notebooks/04_comparacion.ipynb
+      - 01_eda_nlp.ipynb
+      - 02_baseline.ipynb
+      - 03_distilbert.ipynb
+      - 04_conclusiones.ipynb
     right:
       - icon: github
         href: https://github.com/cristianclc/Fake-Job-Posting-Classification

@@ -47,3 +47,5 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+_site/
+.quarto/

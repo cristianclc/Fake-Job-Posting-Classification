@@ -7,6 +7,8 @@ Clasificador de avisos de empleo **reales vs. fraudulentos** usando NLP: un base
 <!-- TODO: cuando esté publicada, añadir aquí el enlace y un GIF de la demo -->
 <!-- [▶️ Probar la demo](https://huggingface.co/spaces/TU_USUARIO/fake-job-detector) -->
 
+[Enlace Github-Pages](https://cristianclc.github.io/Fake-Job-Posting-Classification/)
+
 ---
 
 Las ofertas de trabajo falsas se usan para robar datos personales o dinero a personas que buscan empleo. El objetivo es estimar la probabilidad de que un aviso sea fraudulento a partir de su texto y de algunos metadatos.

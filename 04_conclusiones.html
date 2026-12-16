@@ -297,7 +297,7 @@ window.Quarto = {
 <section id="modelo-de-ensamble" class="level3">
 <h3 class="anchored" data-anchor-id="modelo-de-ensamble"><strong>Modelo de Ensamble</strong></h3>
 <p>Se implementa un ensamble por combinación ponderada de probabilidades, optimizando el peso para cada modelo que máximice el PR-AUC en el cojunto de validación.</p>
-<div id="edab15ce" class="cell" data-execution_count="8">
+<div id="edab15ce" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#predicciones en validación y test de ambos</span></span>
@@ -338,7 +338,9 @@ window.Quarto = {
 <span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Precisión"</span>: precision_score(bl.y, pred), <span class="st">"Recall"</span>: recall_score(bl.y, pred)})</span>
 <span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>tabla <span class="op">=</span> pd.DataFrame(filas).<span class="bu">round</span>(<span class="dv">3</span>)</span>
 <span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tabla.to_markdown(index<span class="op">=</span><span class="va">False</span>))</span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>tabla.to_csv(<span class="st">"reports/tabla_resultados.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>tabla.to_csv(<span class="st">"reports/tabla_resultados.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>json.dump({<span class="st">"peso_logreg"</span>: <span class="bu">float</span>(a), <span class="st">"umbral"</span>: U_ENS}, <span class="bu">open</span>(<span class="st">"models/ensamble.json"</span>, <span class="st">"w"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>peso LogReg=0.8 | PR-AUC val=0.908 | umbral=0.71

@@ -2,7 +2,7 @@ project:
   type: website
   render:
     - index.md
-    - notebooks/*.ipynb
+    - "*.ipynb"
 
 website:
   title: "Detector de ofertas de trabajo falsas"

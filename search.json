@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Detector de ofertas de trabajo falsas",
+    "section": "",
+    "text": "Las ofertas de trabajo falsas se usan para robar datos personales o dinero a quienes buscan empleo. Este proyecto estima la probabilidad de que un aviso sea fraudulento a partir de su texto y de algunos metadatos, comparando un modelo clásico de machine learning con un Transformer.\nEl reto principal es el desbalance de clases: solo el 4,8% de los avisos son falsos. Por eso los modelos se evalúan con PR-AUC y F1 de la clase fraudulenta, y no con accuracy.\nResultado principal: en el conjunto de test, el ensamble alcanza un PR-AUC de 0,916 y un F1 de 0,851."
+  },
+  {
+    "objectID": "index.html#resumen",
+    "href": "index.html#resumen",
+    "title": "Detector de ofertas de trabajo falsas",
+    "section": "",
+    "text": "Las ofertas de trabajo falsas se usan para robar datos personales o dinero a quienes buscan empleo. Este proyecto estima la probabilidad de que un aviso sea fraudulento a partir de su texto y de algunos metadatos, comparando un modelo clásico de machine learning con un Transformer.\nEl reto principal es el desbalance de clases: solo el 4,8% de los avisos son falsos. Por eso los modelos se evalúan con PR-AUC y F1 de la clase fraudulenta, y no con accuracy.\nResultado principal: en el conjunto de test, el ensamble alcanza un PR-AUC de 0,916 y un F1 de 0,851."
+  },
+  {
+    "objectID": "index.html#datos",
+    "href": "index.html#datos",
+    "title": "Detector de ofertas de trabajo falsas",
+    "section": "Datos",
+    "text": "Datos\nReal or Fake Job Posting Prediction (Kaggle), basado en el dataset EMSCAD: 17.880 avisos en inglés publicados entre 2012 y 2014, de los cuales 866 son fraudulentos."
+  },
+  {
+    "objectID": "index.html#notebooks",
+    "href": "index.html#notebooks",
+    "title": "Detector de ofertas de trabajo falsas",
+    "section": "Notebooks",
+    "text": "Notebooks\n\n\n\nNotebook\nContenido\n\n\n\n\n01. Análisis exploratorio\nBalance de clases, duplicados, valores faltantes, largo de los textos, variables categóricas y vocabulario característico de cada clase.\n\n\n02. Baseline\nTF-IDF + Regresión Logística, con y sin metavariables, ajustada con validación cruzada.\n\n\n03. DistilBERT\nFine-tuning de un Transformer con PyTorch y Hugging Face, con pérdida ponderada por clase.\n\n\n04. Comparación\nEvaluación final en test, ensamble de ambos modelos e intervalos de confianza por bootstrap."
+  },
+  {
+    "objectID": "index.html#resultados-en-test",
+    "href": "index.html#resultados-en-test",
+    "title": "Detector de ofertas de trabajo falsas",
+    "section": "Resultados en test",
+    "text": "Resultados en test\n\n\n\n\n\n\n\n\n\n\n\nModelo\nUmbral\nPR-AUC\nF1\nPrecisión\nRecall\n\n\n\n\nTF-IDF + LogReg + Metavariables\n0,67\n0,901\n0,838\n0,912\n0,776\n\n\nDistilBERT (solo texto)\n0,95\n0,869\n0,841\n0,932\n0,766\n\n\nEnsamble\n0,71\n0,916\n0,851\n0,943\n0,776\n\n\n\n\n\n\nMatriz de confusión del baseline en test"
+  },
+  {
+    "objectID": "index.html#conclusiones",
+    "href": "index.html#conclusiones",
+    "title": "Detector de ofertas de trabajo falsas",
+    "section": "Conclusiones",
+    "text": "Conclusiones\n\nUn modelo lineal con buenas variables iguala a un Transformer. La diferencia en PR-AUC entre la Regresión Logística y DistilBERT no es estadísticamente significativa (IC95% bootstrap: [-0,012; 0,063]), y DistilBERT lo consigue usando solo el texto.\nLas metavariables solo aportan cuando se controla su escala. Sin ponderarlas frente al bloque de TF-IDF, empeoraban el modelo.\nEl ensamble obtiene el mejor resultado, porque los dos modelos cometen errores distintos.\nLos hallazgos del EDA se confirman: la ausencia de perfil de empresa y de logo, los emails de contacto directo y los textos cortos son señales de fraude, aunque ninguna basta por sí sola."
+  },
+  {
+    "objectID": "index.html#limitaciones",
+    "href": "index.html#limitaciones",
+    "title": "Detector de ofertas de trabajo falsas",
+    "section": "Limitaciones",
+    "text": "Limitaciones\n\nLos datos son de 2012 a 2014 y de una sola plataforma, así que los patrones de fraude actuales pueden ser distintos.\nEl modelo solo funciona con avisos en inglés.\nEl test contiene unos 120 avisos fraudulentos, por lo que diferencias pequeñas entre modelos no son concluyentes."
+  },
+  {
+    "objectID": "index.html#código",
+    "href": "index.html#código",
+    "title": "Detector de ofertas de trabajo falsas",
+    "section": "Código",
+    "text": "Código\nEl código completo y las instrucciones para reproducir el proyecto están en el repositorio de GitHub."
+  }
+]

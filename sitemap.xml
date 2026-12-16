@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://cristianclc.github.io/Fake-Job-Posting-Classification/04_conclusiones.html</loc>
+    <lastmod>2026-12-16T23:12:40.353Z</lastmod>
+  </url>
+  <url>
+    <loc>https://cristianclc.github.io/Fake-Job-Posting-Classification/02_baseline.html</loc>
+    <lastmod>2026-12-16T23:12:40.351Z</lastmod>
+  </url>
+  <url>
+    <loc>https://cristianclc.github.io/Fake-Job-Posting-Classification/index.html</loc>
+    <lastmod>2026-12-16T23:24:05.012Z</lastmod>
+  </url>
+  <url>
+    <loc>https://cristianclc.github.io/Fake-Job-Posting-Classification/01_eda_nlp.html</loc>
+    <lastmod>2026-12-16T23:12:40.349Z</lastmod>
+  </url>
+  <url>
+    <loc>https://cristianclc.github.io/Fake-Job-Posting-Classification/03_distilbert.html</loc>
+    <lastmod>2026-12-16T23:12:40.352Z</lastmod>
+  </url>
+</urlset>

@@ -100,24 +100,20 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Inicio</span></a>
   </li>  
   <li class="nav-item">
-    <span class="nav-link">
-<span class="menu-text">notebooks/01_eda.ipynb</span>
-    </span>
+    <a class="nav-link" href="./01_eda_nlp.html"> 
+<span class="menu-text"><strong>Detección de Ofertas Laborales Fraudulentas mediante Procesamiento de Lenguaje Natural (NLP)</strong></span></a>
   </li>  
   <li class="nav-item">
-    <span class="nav-link">
-<span class="menu-text">notebooks/02_baseline.ipynb</span>
-    </span>
+    <a class="nav-link" href="./02_baseline.html"> 
+<span class="menu-text"><strong>Modelo Baseline</strong></span></a>
   </li>  
   <li class="nav-item">
-    <span class="nav-link">
-<span class="menu-text">notebooks/03_distilbert.ipynb</span>
-    </span>
+    <a class="nav-link" href="./03_distilbert.html"> 
+<span class="menu-text"><strong>Modelo DistilBERT</strong></span></a>
   </li>  
   <li class="nav-item">
-    <span class="nav-link">
-<span class="menu-text">notebooks/04_comparacion.ipynb</span>
-    </span>
+    <a class="nav-link" href="./04_conclusiones.html"> 
+<span class="menu-text"><strong>Conclusiones y modelo de Ensamble</strong></span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -278,10 +274,6 @@ ul.task-list li input[type="checkbox"] {
 <li>El modelo solo funciona con avisos en inglés.</li>
 <li>El test contiene unos 120 avisos fraudulentos, por lo que diferencias pequeñas entre modelos no son concluyentes.</li>
 </ul>
-</section>
-<section id="código" class="level2">
-<h2 class="anchored" data-anchor-id="código">Código</h2>
-<p>El código completo y las instrucciones para reproducir el proyecto están en el <a href="https://github.com/cristianclc/Fake-Job-Posting-Classification">repositorio de GitHub</a>.</p>
 
 
 </section>
@@ -360,7 +352,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/cristianclc\.github\.io\/Fake-Job-Posting-Classification\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

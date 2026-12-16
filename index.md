@@ -1,7 +1,7 @@
 ---
 title: "Detector de ofertas de trabajo falsas"
 subtitle: "Clasificación de avisos de empleo con NLP: TF-IDF, DistilBERT y un ensamble de ambos"
-author: "Cristian"
+author: "Cristian Linero"
 toc: false
 ---
 
@@ -21,10 +21,10 @@ El reto principal es el **desbalance de clases**: solo el 4,8% de los avisos son
 
 | Notebook | Contenido |
 |:--|:--|
-| [01. Análisis exploratorio](notebooks/01_eda.ipynb) | Balance de clases, duplicados, valores faltantes, largo de los textos, variables categóricas y vocabulario característico de cada clase. |
-| [02. Baseline](notebooks/02_baseline.ipynb) | TF-IDF + Regresión Logística, con y sin metavariables, ajustada con validación cruzada. |
-| [03. DistilBERT](notebooks/03_distilbert.ipynb) | Fine-tuning de un Transformer con PyTorch y Hugging Face, con pérdida ponderada por clase. |
-| [04. Comparación](notebooks/04_comparacion.ipynb) | Evaluación final en test, ensamble de ambos modelos e intervalos de confianza por bootstrap. |
+| [01. Análisis exploratorio](01_eda_nlp.ipynb) | Balance de clases, duplicados, valores faltantes, largo de los textos, variables categóricas y vocabulario característico de cada clase. |
+| [02. Baseline](02_baseline.ipynb) | TF-IDF + Regresión Logística, con y sin metavariables, ajustada con validación cruzada. |
+| [03. DistilBERT](03_distilbert.ipynb) | Fine-tuning de un Transformer con PyTorch y Hugging Face, con pérdida ponderada por clase. |
+| [04. Comparación](04_conclusiones.ipynb) | Evaluación final en test, ensamble de ambos modelos e intervalos de confianza por bootstrap. |
 
 ## Resultados en test
 

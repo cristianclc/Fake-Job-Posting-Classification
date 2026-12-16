@@ -1,0 +1,49 @@
+# --- Datos (descargar de Kaggle; no redistribuir) ---
+datos/*
+*.zip
+
+# --- Modelos entrenados (pesados; se publican en Hugging Face Hub) ---
+models/*
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.joblib
+# Excepción: ensamble.json (pesos y umbral) es pequeño y útil
+!models/*.json
+
+# --- Checkpoints de entrenamiento de Hugging Face ---
+checkpoint-*/
+runs/
+wandb/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Entornos virtuales ---
+.venv/
+venv/
+env/
+.conda/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Secretos y configuración local (tokens de Hugging Face, etc.) ---
+.env
+.env.*
+*.token
+
+# --- Gradio ---
+flagged/
+.gradio/
+
+# --- Sistema operativo / editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

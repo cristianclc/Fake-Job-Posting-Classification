@@ -1,0 +1,4 @@
+Modelo,Umbral,PR-AUC,F1,Precisión,Recall
+TF-IDF + LogReg + Metavariables,0.66,0.901,0.838,0.912,0.776
+DistilBERT,0.95,0.869,0.841,0.932,0.766
+Ensamble (0.8·LogReg + 0.2·DistilBERT),0.71,0.916,0.851,0.943,0.776

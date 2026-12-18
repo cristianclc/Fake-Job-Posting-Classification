@@ -1,0 +1,18 @@
+pandas
+numpy
+scikit-learn==1.9.1
+joblib
+ftfy
+tabulate                
+matplotlib
+seaborn
+torch==2.15.0 #+cu132 por gpu              
+transformers==5.27.1
+datasets
+accelerate
+huggingface_hub
+requests
+beautifulsoup4
+jupyter
+ipykernel
+pytest

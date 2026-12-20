@@ -2,36 +2,36 @@ import numpy as np
 from scipy import sparse
 
 NOMBRES_META = {
-    "has_company_logo": "Tiene logo de empresa",
-    "has_questions": "Incluye preguntas de selección",
-    "telecommuting": "Trabajo remoto",
-    "sin_perfil": "Sin perfil de empresa",
-    "tiene_email": "Incluye un email de contacto",
-    "log_palabras": "Largo del aviso",
-    "employment_type": "Tipo de empleo",
-    "required_experience": "Experiencia requerida",
-    "required_education": "Educación requerida",
-    "function": "Función",
+    "has_company_logo": "Has company logo",
+    "has_questions": "Has screening questions",
+    "telecommuting": "Remote job",
+    "sin_perfil": "Missing company profile",
+    "tiene_email": "Contains a contact email",
+    "log_palabras": "Posting length",
+    "employment_type": "Employment type",
+    "required_experience": "Required experience",
+    "required_education": "Required education",
+    "function": "Job function",
 }
 
 
 def _nombre_legible(nombre: str, fila) -> str:
     bloque, _, resto = nombre.partition("__")
     if bloque == "tfidf":
-        return f'Texto: "{resto}"'
+        return f'Text: "{resto}"'
     if bloque == "num":
         valor = fila.iloc[0][resto]
         if resto == "log_palabras":
-            return f"{NOMBRES_META[resto]} ({int(round(np.expm1(valor)))} palabras)"
-        texto = {1: "sí", 0: "no"}.get(valor, "no indicado")   # la app usa la media si "No lo sé"
+            return f"{NOMBRES_META[resto]} ({int(round(np.expm1(valor)))} words)"
+        texto = {1: "yes", 0: "no"}.get(valor, "not specified")   # la app usa la media si "No lo sé"
         return f"{NOMBRES_META.get(resto, resto)}: {texto}"
     if bloque == "cat":
         # OneHotEncoder nombra las columnas "<columna>_<categoría>"
         for col, legible in NOMBRES_META.items():
             if resto.startswith(col + "_"):
                 cat = resto[len(col) + 1:]
-                cat = {"infrequent_sklearn": "categoría poco frecuente",
-                       "Desconocido": "no indicado"}.get(cat, cat)
+                cat = {"infrequent_sklearn": "rare category",
+                       "Desconocido": "not specified"}.get(cat, cat)
                 return f"{legible}: {cat}"
     return nombre
 

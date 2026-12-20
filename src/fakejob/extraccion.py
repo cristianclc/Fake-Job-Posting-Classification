@@ -118,6 +118,7 @@ def desde_texto(texto: str) -> dict:
 
 
 def _metadatos_vacios() -> dict:
+    # None = "no lo sé": la interfaz se lo pregunta al usuario
     return {"has_company_logo": None, "has_questions": None, "telecommuting": None,
             "employment_type": None, "required_experience": None,
             "required_education": None, "function": None}
@@ -177,8 +178,8 @@ def jobposting_desde_html(html_str: str) -> dict:
         jp = _buscar_jobposting(datos)
         if jp:
             return jp
-    raise ExtraccionError("La página no publica datos estructurados de la oferta (JobPosting). "
-                          "Copia y pega el texto del aviso.")
+    raise ExtraccionError("This page does not publish structured job data (JobPosting). "
+                          "Please copy and paste the posting text instead.")
 
 
 def desde_jobposting(jp: dict) -> dict:
@@ -207,21 +208,21 @@ def desde_jobposting(jp: dict) -> dict:
     if str(jp.get("jobLocationType", "")).upper() == "TELECOMMUTE":
         meta["telecommuting"] = 1
     logo = org.get("logo") if isinstance(org, dict) else None
-    meta["has_company_logo"] = 1 if logo else None   
+    meta["has_company_logo"] = 1 if logo else None   # sin logo en JSON-LD no prueba que no tenga
     return {**campos, **meta}
 
 
 def desde_url(url: str, timeout: int = 10) -> dict:
     dominio = urlparse(url).netloc.lower()
     if not dominio:
-        raise ExtraccionError("El enlace no es válido.")
+        raise ExtraccionError("The link is not valid.")
     if dominio in DOMINIOS_BLOQUEADOS or dominio.endswith(".linkedin.com"):
-        raise ExtraccionError("LinkedIn no permite leer sus ofertas automáticamente. "
-                              "Copia y pega el texto del aviso.")
+        raise ExtraccionError("LinkedIn does not allow automated reading of its job posts. "
+                              "Please copy and paste the posting text instead.")
     try:
         r = requests.get(url, timeout=timeout,
-                         headers={"User-Agent": "fake-job-detector/1.0 (proyecto educativo)"})
+                         headers={"User-Agent": "fake-job-detector/1.0 (educational project)"})
         r.raise_for_status()
     except requests.RequestException as e:
-        raise ExtraccionError(f"No se pudo abrir el enlace ({e.__class__.__name__}).") from e
+        raise ExtraccionError(f"Could not open the link ({e.__class__.__name__}).") from e
     return desde_jobposting(jobposting_desde_html(r.text))

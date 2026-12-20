@@ -12,6 +12,15 @@ Las ofertas de trabajo falsas se usan para robar datos personales o dinero a per
 
 El reto principal es el **fuerte desbalance de clases**: solo el **4,8%** de los avisos son falsos. Un modelo que dijera siempre "real" tendría un 95% de accuracy y no serviría para nada. Por eso todas las decisiones se toman con **PR-AUC** y **F1 de la clase fraudulenta**.
 
+## Demo
+
+![Demo del detector de ofertas falsas](reports/figures/demo.gif)
+
+La aplicación permite pegar el texto de una oferta de trabajo (en inglés) o el enlace a un portal de empleo que publique datos estructurados (JSON-LD `JobPosting`). Extrae automáticamente los campos que usa el modelo, deja que el usuario los revise en un formulario y devuelve:
+
+- La probabilidad de fraude del ensamble y la de cada modelo por separado (Regresión Logística y DistilBERT).
+- Las variables que más empujan la predicción hacia "falso" y hacia "real".
+
 ## Datos
 
 [Real or Fake Job Posting Prediction](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction) (Kaggle), basado en el dataset **EMSCAD** de la Universidad del Egeo.
@@ -86,6 +95,28 @@ Ninguna señal aislada separa bien las clases, de ahí la necesidad de un modelo
 ├── requirements.txt
 └── README.md
 ```
+
+### Ejecutar la demo en local
+
+Requisitos: Python 3.10 o superior.
+
+```bash
+git clone https://github.com/cristianclc/fake-job-detector.git
+cd fake-job-detector
+
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+python app/app.py
+```
+
+Abre `http://127.0.0.1:7860` en el navegador.
+
+La primera vez, la aplicación descarga automáticamente los modelos entrenados (unos 270 MB) desde [Hugging Face Hub](https://huggingface.co/TU_USUARIO/fake-job-detector-models) y los guarda en caché, así que las siguientes ejecuciones arrancan más rápido. No hace falta GPU: la predicción en CPU tarda uno o dos segundos por aviso.
 
 ## Limitaciones
 

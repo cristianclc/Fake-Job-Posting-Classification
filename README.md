@@ -4,9 +4,6 @@ Clasificador de avisos de empleo **reales vs. fraudulentos** usando NLP: un base
 
 > **Resultado principal (test):** el ensamble alcanza **PR-AUC 0,916** y **F1 0,851** sobre la clase fraudulenta, con una prevalencia de solo ~5%.
 
-<!-- TODO: cuando esté publicada, añadir aquí el enlace y un GIF de la demo -->
-<!-- [▶️ Probar la demo](https://huggingface.co/spaces/TU_USUARIO/fake-job-detector) -->
-
 [Enlace Github-Pages](https://cristianclc.github.io/Fake-Job-Posting-Classification/)
 
 ---

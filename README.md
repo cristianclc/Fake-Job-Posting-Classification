@@ -101,8 +101,7 @@ Ninguna señal aislada separa bien las clases, de ahí la necesidad de un modelo
 Requisitos: Python 3.10 o superior.
 
 ```bash
-git clone https://github.com/cristianclc/fake-job-detector.git
-cd fake-job-detector
+git clone https://github.com/cristianclc/Fake-Job-Posting-Classification.git
 
 python -m venv .venv
 # Windows
@@ -116,7 +115,7 @@ python app/app.py
 
 Abre `http://127.0.0.1:7860` en el navegador.
 
-La primera vez, la aplicación descarga automáticamente los modelos entrenados (unos 270 MB) desde [Hugging Face Hub](https://huggingface.co/TU_USUARIO/fake-job-detector-models) y los guarda en caché, así que las siguientes ejecuciones arrancan más rápido. No hace falta GPU: la predicción en CPU tarda uno o dos segundos por aviso.
+La primera vez, la aplicación descarga automáticamente los modelos entrenados (unos 270 MB) desde [Hugging Face Hub](https://huggingface.co/cristianclc/fake-job-detector-models) y los guarda en caché, así que las siguientes ejecuciones arrancan más rápido. No hace falta GPU: la predicción en CPU tarda uno o dos segundos por aviso.
 
 ## Limitaciones
 
